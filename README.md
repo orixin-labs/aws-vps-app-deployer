@@ -30,6 +30,7 @@ A complete, battle-tested deployment system that takes you from code to a live, 
 
 ```
 aws-vps-app-deployer/
+├── README.md                   # Overview, port map, memory profiles & quick start
 ├── SKILL.md                    # Core operational runbook + mandatory pre-deployment checks
 ├── examples/
 │   ├── .env.example            # Environment template (uses host.docker.internal for PG)
@@ -63,7 +64,7 @@ Before anything else, confirm:
 ### 3. Provision the Database
 ```bash
 # On the VPS, as postgres user:
-psql -f examples/postgres-setup.sql -v app_slug=myapp -v app_password='strong-random-password'
+psql -f examples/postgres-setup.sql
 ```
 
 ### 4. Configure the App Repository
