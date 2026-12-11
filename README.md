@@ -51,6 +51,16 @@ cd aws-vps-app-deployer
 cat SKILL.md          # Read this first — it contains mandatory discovery steps
 ```
 
+#### Local Skill Installation (Windows PowerShell)
+Install the skill into your user profile for use with Kilo/Codex:
+```powershell
+# Initial clone
+git clone https://github.com/orixin-labs/aws-vps-app-deployer.git "$env:USERPROFILE\.orixin-skills\aws-vps-app-deployer"
+
+# Update to latest
+git -C "$env:USERPROFILE\.orixin-skills\aws-vps-app-deployer" pull
+```
+
 ### 2. Pick Your Port & Memory Profile
 Before anything else, confirm:
 - **Port assignment** (see allocation map below)

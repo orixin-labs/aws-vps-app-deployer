@@ -1,6 +1,6 @@
 ---
 name: aws-vps-app-deployer
-description: Deploy or migrate Next.js and Node.js applications onto Joash Nitol Baroi's AWS Lightsail/EC2 Linux VPS (Ubuntu 26.04.1 LTS, 4GB RAM + 12GB Swap = 16GB virtual memory, Docker Compose, Host PostgreSQL 19, Caddy reverse proxy, Cloudflare DNS/TLS, and encrypted R2 backups). Use whenever setting up a new app repo or migrating an existing app to AWS VPS.
+description: Deploy or migrate Next.js and Node.js applications onto Joash N. Baroi's AWS Lightsail or EC2 Linux VPS (Ubuntu 26.04.1 LTS, 4GB RAM + 12GB Swap = 16GB virtual memory, Docker Compose, Host PostgreSQL 19, Caddy reverse proxy, Cloudflare DNS/TLS, and encrypted R2 backups). Use whenever setting up a new app repo or migrating an existing app to AWS VPS.
 ---
 
 # AWS VPS Application Deployer (`aws-vps-app-deployer`)
