@@ -163,6 +163,48 @@ NEXTAUTH_URL=https://<your-domain>
 
 ---
 
+## Optional: Umami Analytics Integration
+
+Self-hosted Umami analytics for Next.js App Router projects on the Orixin Core fleet.
+
+### Default Endpoint
+```
+https://analytics.orixinlabs.com/script.js
+```
+Load with `defer` and a per-project `data-website-id`.
+
+### Prerequisites
+- Add the website in the Umami dashboard first to obtain its unique `data-website-id`.
+- **Never reuse another project's website ID** — each project gets its own.
+
+### Injection in Root Layout (`src/app/layout.tsx`)
+```tsx
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <head>
+        {/* Umami Analytics — inject once per project */}
+        <script
+          defer
+          src="https://analytics.orixinlabs.com/script.js"
+          data-website-id="YOUR_UNIQUE_WEBSITE_ID"
+        />
+      </head>
+      <body>{children}</body>
+    </html>
+  );
+}
+```
+
+**Before adding:** Search the codebase for existing Umami scripts (`analytics.orixinlabs.com`, `data-website-id`, `umami.track`) and remove duplicates to avoid double-tracking.
+
+### Verification After Deployment
+1. Open the live site in a browser.
+2. DevTools → Network → filter for `script.js` and `/api/send` — both should return `200`.
+3. Confirm the visit appears in the Umami dashboard for the project's website ID.
+
+---
+
 ## Contributing
 
 1. Fork the repo

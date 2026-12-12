@@ -165,7 +165,54 @@ jobs:
 4. If startup fails or returns `502`, inspect `docker compose logs --tail=80` and verify `127.0.0.1:<HOST_PORT>` is listening on the host[cite: 6].
 
 
-## 4. Bundled Examples & Reference Assets
+## 4. Optional: Umami Analytics Integration (Next.js App Router)
+
+Standardised, zero-dependency integration for self-hosted Umami on the Orixin Core fleet.
+
+### 4.1 Default Endpoint
+```
+https://analytics.orixinlabs.com/script.js
+```
+Load with `defer` and a per-project `data-website-id`.
+
+### 4.2 Prerequisites
+- Add the website in the Umami dashboard first to obtain its unique `data-website-id`.
+- **Never reuse another project's website ID** — each project gets its own.
+
+### 4.3 Injection in App Router Root Layout
+In `src/app/layout.tsx` (or equivalent root layout), inject the script once inside `<head>`:
+
+```tsx
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <head>
+        {/* Umami Analytics — inject once per project */}
+        <script
+          defer
+          src="https://analytics.orixinlabs.com/script.js"
+          data-website-id="YOUR_UNIQUE_WEBSITE_ID"
+        />
+      </head>
+      <body>{children}</body>
+    </html>
+  );
+}
+```
+
+**Before adding:**
+- Search the codebase for existing Umami scripts (`analytics.orixinlabs.com`, `data-website-id`, `umami.track`).
+- Remove any duplicate or stale script tags to avoid double-tracking.
+
+### 4.4 Verification After Deployment
+1. Open the live site in a browser.
+2. Open DevTools → Network tab.
+3. Filter for `script.js` and `/api/send` requests — both should return `200`.
+4. Confirm the visit appears in the Umami dashboard for the project's website ID.
+
+---
+
+## 5. Bundled Examples & Reference Assets
 
 When setting up or migrating a project, inspect the project's existing files and use the matching bundled example instead of inventing config syntax:
 
